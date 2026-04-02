@@ -1,0 +1,30 @@
+{
+  "name": "shikamaru",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "run-p dev:server dev:web",
+    "dev:server": "node --watch server/index.js",
+    "dev:web": "node scripts/sync-cornucopia-web.mjs && vite --host 0.0.0.0",
+    "scan:vembrace": "node scripts/scan-vembrace.js",
+    "sync:cornucopia:web": "node scripts/sync-cornucopia-web.mjs",
+    "sync:cornucopia:widgets": "node scripts/copy-missing-cornucopia-widgets.mjs",
+    "build": "node scripts/sync-cornucopia-web.mjs && vite build",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.4",
+    "hono": "^4.8.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sql.js": "^1.14.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.5",
+    "@vitejs/plugin-react": "^5.0.4",
+    "npm-run-all": "^4.1.5",
+    "tailwindcss": "^4.1.5",
+    "vite": "^7.1.9"
+  }
+}
